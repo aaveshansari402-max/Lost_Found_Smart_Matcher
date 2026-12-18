@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Lost Item</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🔎 Lost & Found</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/report/found">Report Found</a>
+        <a href="/matches">Smart Matches</a>
+    </nav>
+</header>
+
+<section class="form-section">
+    <div class="form-card">
+        <h1>😢 Report Lost Item</h1>
+        <p>Tell us about the item you have lost.</p>
+
+        <form action="/report/lost" method="POST" enctype="multipart/form-data">
+
+            <label>Item Name *</label>
+            <input type="text" name="item_name" placeholder="Example: Black Wallet" required>
+
+            <label>Category *</label>
+            <select name="category" required>
+                <option value="">Select Category</option>
+                <option>Electronics</option>
+                <option>Documents</option>
+                <option>Clothing</option>
+                <option>Accessories</option>
+                <option>Bags</option>
+                <option>Other</option>
+            </select>
+
+            <label>Item Colour *</label>
+            <input type="text" name="color" placeholder="Example: Black" required>
+
+            <label>Last Seen Location *</label>
+            <input type="text" name="location" placeholder="Example: College Library" required>
+
+            <label>Description</label>
+            <textarea name="description" placeholder="Describe your lost item..."></textarea>
+
+            <label>Contact Number *</label>
+            <input type="tel" name="contact" placeholder="Enter your phone number" required>
+
+            <!-- Gallery Upload -->
+            <label>📁 Upload Photo from Gallery</label>
+            <input
+                type="file"
+                name="image"
+                accept="image/*"
+            >
+
+            <!-- Camera Option -->
+            <label>📸 Or Click a Photo Using Camera</label>
+            <input
+                type="file"
+                name="image"
+                accept="image/*"
+                capture="environment"
+            >
+
+            <p class="camera-note">
+                You can upload an existing photo or take a new photo using your camera.
+            </p>
+
+            <button type="submit" class="submit-btn">
+                Submit Lost Report
+            </button>
+
+        </form>
+
+        <a href="/" class="back-link">← Back to Home</a>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Lost & Found Smart Matcher | Made with ❤️</p>
+</footer>
+
+</body>
+</html>

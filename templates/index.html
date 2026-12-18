@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost & Found Smart Matcher</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🔎 Lost & Found</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/report/lost">Report Lost</a>
+        <a href="/report/found">Report Found</a>
+        <a href="/matches">Smart Matches</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="tag">SMART LOST & FOUND PLATFORM</span>
+
+        <h1>Lost Something?<br>
+        <span>Let's Find It Together.</span></h1>
+
+        <p>
+            Report your lost item or share something you found.
+            Our smart matching system helps connect lost items
+            with their rightful owners.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/report/lost" class="btn primary">Report Lost Item</a>
+            <a href="/report/found" class="btn secondary">Report Found Item</a>
+        </div>
+    </div>
+
+    <div class="hero-icon">🔍</div>
+</section>
+
+<section class="features">
+    <h2>How It Works</h2>
+    <p class="section-subtitle">Three simple steps to reunite people with their belongings.</p>
+
+    <div class="feature-container">
+        <div class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>1. Report an Item</h3>
+            <p>Submit details about an item you lost or found.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>2. Smart Matching</h3>
+            <p>Our system compares item details to find possible matches.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🤝</div>
+            <h3>3. Reconnect</h3>
+            <p>Contact the person and help return the item to its owner.</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <h2>Ready to Find What's Lost?</h2>
+    <p>Every small effort can make a big difference.</p>
+    <a href="/matches" class="btn primary">View Smart Matches</a>
+</section>
+
+<footer>
+    <p>© 2026 Lost & Found Smart Matcher | Made with ❤️</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

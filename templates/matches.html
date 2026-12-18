@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Matching Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🔎 Lost & Found</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/report/lost">Report Lost</a>
+        <a href="/report/found">Report Found</a>
+    </nav>
+</header>
+
+<section class="matches-section">
+
+    <h1>🤖 Smart Matching Results</h1>
+
+    <p class="matches-subtitle">
+        We compare lost and found item details to find possible matches.
+    </p>
+
+    {% if matched_items %}
+
+        <div class="matches-container">
+
+            {% for match in matched_items %}
+
+                <div class="match-card">
+
+                    <div class="match-score">
+                        {{ match.score }}% Match
+                    </div>
+
+                    <h2>Possible Item Match 🎯</h2>
+
+                    <div class="match-details">
+
+                        <!-- Lost Item -->
+                        <div class="item-box">
+                            <h3>😢 Lost Item</h3>
+
+                            {% if match.lost.image %}
+                                <img
+                                    src="{{ url_for('uploaded_file', filename=match.lost.image) }}"
+                                    alt="Lost item photo"
+                                    class="item-photo"
+                                >
+                            {% endif %}
+
+                            <p><strong>Name:</strong> {{ match.lost.item_name }}</p>
+                            <p><strong>Category:</strong> {{ match.lost.category }}</p>
+                            <p><strong>Colour:</strong> {{ match.lost.color }}</p>
+                            <p><strong>Location:</strong> {{ match.lost.location }}</p>
+                            <p><strong>Description:</strong> {{ match.lost.description or 'Not provided' }}</p>
+
+                        </div>
+
+                        <!-- Found Item -->
+                        <div class="item-box">
+                            <h3>🎉 Found Item</h3>
+
+                            {% if match.found.image %}
+                                <img
+                                    src="{{ url_for('uploaded_file', filename=match.found.image) }}"
+                                    alt="Found item photo"
+                                    class="item-photo"
+                                >
+                            {% endif %}
+
+                            <p><strong>Name:</strong> {{ match.found.item_name }}</p>
+                            <p><strong>Category:</strong> {{ match.found.category }}</p>
+                            <p><strong>Colour:</strong> {{ match.found.color }}</p>
+                            <p><strong>Location:</strong> {{ match.found.location }}</p>
+                            <p><strong>Description:</strong> {{ match.found.description or 'Not provided' }}</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="contact-info">
+                        <p><strong>Found Item Contact:</strong> {{ match.found.contact }}</p>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="no-match">
+            <div class="no-match-icon">🔍</div>
+            <h2>No Matches Found Yet</h2>
+            <p>Report both lost and found items to discover possible matches.</p>
+
+            <div class="hero-buttons">
+                <a href="/report/lost" class="btn primary">Report Lost Item</a>
+                <a href="/report/found" class="btn secondary">Report Found Item</a>
+            </div>
+        </div>
+
+    {% endif %}
+
+    <div class="back-home">
+        <a href="/">← Back to Home</a>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Lost & Found Smart Matcher | Made with ❤️</p>
+</footer>
+
+</body>
+</html>
